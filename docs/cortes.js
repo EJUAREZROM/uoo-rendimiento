@@ -1,0 +1,1 @@
+window.UOO_CORTES = {};

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UOO / Rendimiento</title>
+  <meta name="description" content="Reservaciones y asistencias de UOO por estudio, coach y horario.">
+  <link rel="stylesheet" href="uoo.css">
+  <script defer src="datos.js"></script>
+  <script defer src="cortes.js"></script>
+  <script defer src="tablero.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="frame mast-inner"><strong class="brand">uoo<span>.</span></strong><span class="divider"></span><span>Operación de estudios</span><span id="cut" class="cut"></span></div></header>
+  <main class="frame">
+    <div class="intro"><div><h1>Rendimiento de estudios</h1><p id="scope"></p></div><button id="print" class="plain">Imprimir / PDF</button></div>
+    <div class="toolbar">
+      <div class="control"><span>Reporte de BoostApp</span><div class="switch" id="studios" aria-label="Reporte de BoostApp"><button type="button" data-studio="satelite" aria-pressed="true">UOO Satélite</button><button type="button" data-studio="balance" aria-pressed="false">UOO Balance</button></div></div>
+      <label class="control">Periodo<select id="period"><option value="7">Últimos 7 días</option><option value="28" selected>Últimos 28 días</option><option value="week">Semana</option><option value="month">Mes</option></select></label>
+      <label class="control" id="anchor-label" hidden><span id="anchor-text"></span><select id="anchor"></select></label>
+      <label class="control">Coach<select id="coach"><option value="">Todos los coaches</option></select></label>
+    </div>
+    <p class="alert" id="error" hidden></p>
+    <section aria-label="Indicadores" id="cards" class="cards"></section>
+    <section class="panel heat-panel" aria-labelledby="heat-title">
+      <header class="section-head"><div><h2 id="heat-title">Rendimiento por día y hora</h2><p>Selecciona una celda para ver las clases de ese horario.</p></div><label class="control">Medida<select id="metric"><option value="average">Asistencias por clase</option><option value="attended">Asistencias totales</option><option value="reserved">Reservaciones totales</option><option value="rate">Tasa de asistencia</option></select></label></header>
+      <div class="insights" id="insights"></div>
+      <div class="heat-layout"><div class="table-scroll" id="heat"></div><aside id="slot" aria-live="polite"></aside></div>
+    </section>
+    <div class="two">
+      <section class="panel" aria-labelledby="trend-title">
+        <header class="section-head"><div><h2 id="trend-title">Evolución de asistencia</h2><p>Reservaciones y visitas efectivas.</p></div><label class="control">Agrupar por<select id="trend"><option value="week">Semana</option><option value="month">Mes</option></select></label></header>
+        <div class="chart-legend"><span><i></i>Asistencias</span><span><i></i>Reservaciones</span></div>
+        <div id="trend-chart"></div>
+      </section>
+      <section class="panel" aria-labelledby="rank-title"><header class="section-head"><div><h2 id="rank-title">Detalle por coach</h2><p>Periodo seleccionado. Selecciona un nombre para filtrar.</p></div></header><div class="table-scroll ranking" id="ranking"></div></section>
+    </div>
+    <footer>Las asistencias cuentan visitas. Las cancelaciones se registran aparte. Los reportes de Satélite y Balance tienen sesiones en común y se consultan por separado.</footer>
+  </main>
+</body>
+</html>
