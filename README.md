@@ -1,7 +1,11 @@
 # UOO Rendimiento
 
-Tablero de reservaciones y asistencia de UOO Satélite y UOO Balance. Los reportes se muestran por separado porque BoostApp incluye sesiones en común. El histórico inicial termina el 4 de diciembre de 2026.
+Vistas de Estudio y Por coach, resumen mensual de Balance y Cyclewod, histórico de asistencias, comparación semanal y mapa de rendimiento por día y hora.
 
-Fuente: BoostApp → Reportes → Coaches → Horarios Impartidos – Resumen. Selecciona la fecha de la clase en hora de Ciudad de México y extrae ambas sucursales. Cada reporte JSON contiene `branch`, `range` y `rows`, con fecha y hora, clase, coach, reservaciones, asistencias, faltas y cancelaciones. Un reporte vacío requiere `emptyConfirmed: true` después de confirmarlo en el panel.
+El tablero conserva las cifras anteriores hasta el 21 de noviembre de 2026. Para los cortes posteriores, Cyclewod usa las clases de su disciplina del reporte de Satélite. Balance reúne los registros de sus clases de ambos reportes cuando coinciden por fecha, hora y tipo de clase.
 
-Ejecuta `node scripts/importar.mjs --diario corte-satelite.json corte-balance.json` para actualizar `docs/cortes.js`. Cada fecha contiene ambos reportes y se puede volver a importar sin duplicados. GitHub Pages publica `main` desde `/docs`.
+## Actualización diaria
+
+En BoostApp → Reportes → Coaches → Horarios Impartidos – Resumen, consulta ambas sucursales. Cada JSON debe contener branch, range y rows con fecha y hora, clase, coach, reservaciones, asistencias, faltas y cancelaciones. Usa emptyConfirmed: true solo si el panel confirma que el reporte está vacío.
+
+Ejecuta `node scripts/importar.mjs --diario corte-satelite.json corte-balance.json` para actualizar `docs/cortes.js`. GitHub Pages publica la carpeta `docs` desde `main`.
