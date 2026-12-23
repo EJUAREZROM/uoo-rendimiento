@@ -5,6 +5,18 @@
   const cycleNames = new Set(['cycling', 'liftride', 'funcional', 'funcionalprincipiantes', 'riseride', 'prideride',
     'doubleride', 'mindfulnutrition', 'power90', 'hybridtrain']);
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
+  const words = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const disciplineAliases = ['funcional principiantes', 'mindful nutrition', 'hybrid train', 'double ride',
+    'barre promo', 'yoga promo', 'fit barre', 'flex move', 'lift ride', 'rise ride', 'pride ride',
+    'power 90', 'cycling', 'funcional', 'barre', 'yoga', 'mat', 'sculpt'];
+  function discipline(name) {
+    const exact = normalize(name);
+    if (balanceNames.has(exact) || cycleNames.has(exact)) return exact;
+    const label = ' '+words(name)+' ';
+    const match = disciplineAliases.find(alias => label.startsWith(' '+alias+' ')) ||
+      disciplineAliases.find(alias => label.includes(' '+alias+' '));
+    return match ? normalize(match) : exact;
+  }
   const formatDate = date => date.toISOString().slice(0,10);
   function move(day, offset) {
     const date = new Date(day+'T12:00:00Z');
@@ -28,8 +40,8 @@
       .concat(updates.flatMap(([,pair])=>pair[branch]));
     for (const row of rows) {
       const [date,hour,name,coach,reserved,attended,missed,cancelled] = row;
-      const kind = normalize(name);
-      const key = JSON.stringify([date,hour,kind]);
+      const kind = discipline(name);
+      const key = JSON.stringify([date,hour,normalize(name)]);
       if (!sessions.has(key)) sessions.set(key,{date,hour,name,kind,satelite:new Map(),balance:new Map()});
       const report = sessions.get(key)[branch];
       const counts = JSON.stringify([reserved,attended,missed,cancelled]);
