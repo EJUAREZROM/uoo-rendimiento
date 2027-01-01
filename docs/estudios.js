@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  const balanceNames = new Set(['barre', 'barrepromo', 'fitbarre', 'yoga', 'yogapromo', 'mat', 'sculpt', 'flexmove']);
+  const balanceNames = new Set(['barre', 'barrepromo', 'fitbarre', 'yoga', 'yogapromo', 'mat', 'sculpt', 'flexmove', 'bestrong']);
   const cycleNames = new Set(['cycling', 'liftride', 'funcional', 'funcionalprincipiantes', 'riseride', 'prideride',
     'doubleride', 'mindfulnutrition', 'power90', 'hybridtrain']);
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
   const words = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
   const disciplineAliases = ['funcional principiantes', 'mindful nutrition', 'hybrid train', 'double ride',
-    'barre promo', 'yoga promo', 'fit barre', 'flex move', 'lift ride', 'rise ride', 'pride ride',
+    'barre promo', 'yoga promo', 'fit barre', 'flex move', 'be strong', 'lift ride', 'rise ride', 'pride ride',
     'power 90', 'cycling', 'funcional', 'barre', 'yoga', 'mat', 'sculpt'];
   function discipline(name) {
     const exact = normalize(name);
